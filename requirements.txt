@@ -1,0 +1,28 @@
+
+# Application interface
+streamlit
+
+# Data processing
+pandas
+numpy
+
+# Document processing
+pypdf
+
+# Embeddings
+sentence-transformers
+
+# Vector database
+chromadb
+
+# Keyword-based search
+rank-bm25
+
+# Google Gemini integration
+google-genai
+
+# Environment variable management
+python-dotenv
+
+# Evaluation
+scikit-learn
