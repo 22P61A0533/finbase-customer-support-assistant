@@ -5,28 +5,35 @@ from pathlib import Path
 from dotenv import load_dotenv
 from google import genai
 
-# Find the project root folder
+
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
-# Load environment variables from .env
 load_dotenv(PROJECT_ROOT / ".env")
 
-def create_gemini_client():
-    """
-    Create a Gemini client using the API key.
-    """
 
+def create_gemini_client():
+
+    # First, check the local environment variable.
     api_key = os.getenv("GEMINI_API_KEY")
+
+    # If not available, check Streamlit Cloud Secrets.
+    if not api_key:
+        try:
+            import streamlit as st
+            api_key = st.secrets.get("GEMINI_API_KEY")
+        except Exception:
+            api_key = None
 
     if not api_key:
         raise ValueError(
             "GEMINI_API_KEY not found. "
-            "Please check your .env file."
+            "Configure it in .env or Streamlit Secrets."
         )
 
     client = genai.Client(api_key=api_key)
 
     return client
+
 
 def test_gemini_connection():
 
@@ -46,6 +53,7 @@ def test_gemini_connection():
     print(response.text)
 
     print("\nGemini connection test completed.")
+
 
 if __name__ == "__main__":
     test_gemini_connection()
