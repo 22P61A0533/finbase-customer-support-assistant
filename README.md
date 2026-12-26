@@ -1,4 +1,3 @@
-
 # FinBase Customer Support Assistant
 
 An AI-powered customer support assistant that answers FinBase customer questions using information retrieved from financial policy documents.
@@ -41,7 +40,7 @@ When the required information is unavailable in the documents, the assistant is 
 |---|---|
 | Programming Language | Python 3.12 |
 | User Interface | Streamlit |
-| PDF Processing | PyPDF |
+| PDF Processing | pypdf |
 | Data Processing | Pandas, NumPy |
 | Text Embeddings | Sentence Transformers |
 | Embedding Model | all-MiniLM-L6-v2 |
@@ -89,9 +88,9 @@ When the required information is unavailable in the documents, the assistant is 
 
 ## Document Processing Pipeline
 
-The six FinBase PDF policy documents are processed through the following stages:
+The application processes six FinBase PDF policy documents through the following stages:
 
-1. **PDF Extraction:** Extract text from the source PDF documents.
+1. **PDF Extraction:** Extract text from source PDF documents.
 2. **Preprocessing:** Clean and normalize extracted text.
 3. **Chunking:** Divide documents into smaller overlapping text chunks.
 4. **Embedding Generation:** Convert chunks into numerical vector representations.
@@ -111,22 +110,11 @@ finbase-customer-support-assistant/
 |-- .gitignore
 |
 |-- data/
-|   |-- raw/
-|   |   |-- credit_cards.pdf
-|   |   |-- fixed_deposits_wealth.pdf
-|   |   |-- kyc_security.pdf
-|   |   |-- payments_upi_refunds.pdf
-|   |   |-- personal_loans.pdf
-|   |   |-- savings_accounts.pdf
-|   |
-|   |-- processed/
-|       |-- extracted_pages.jsonl
-|       |-- cleaned_pages.jsonl
-|       |-- chunks.jsonl
-|       |-- embeddings.npy
-|       |-- embedding_metadata.jsonl
+|   |-- raw/                 # Source PDFs supplied locally
+|   |-- processed/           # Generated processing files
 |
 |-- src/
+|   |-- __init__.py
 |   |-- data_loader.py
 |   |-- preprocessing.py
 |   |-- chunking.py
@@ -144,19 +132,17 @@ finbase-customer-support-assistant/
 |   |-- evaluate_retrieval.py
 |   |-- evaluate_answers.py
 |
-|-- tests/
-|-- screenshots/
-|-- vector_db/
+|-- vector_db/               # Generated local vector database
 ```
 
-Generated files and the local virtual environment are excluded from Git using `.gitignore`.
+**Note:** The `data/raw/` PDF documents, processed files, and vector database are excluded from GitHub. Users must supply their own authorized source PDF documents before preparing the knowledge base. Generated files are created locally when the processing pipeline runs.
 
 ## Installation and Setup
 
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
+git clone https://github.com/22P61A0533/finbase-customer-support-assistant.git
 cd finbase-customer-support-assistant
 ```
 
@@ -178,7 +164,19 @@ Activate it on Windows PowerShell:
 pip install -r requirements.txt
 ```
 
-### 4. Configure Google Gemini API key
+### 4. Add source PDF documents
+
+Create the following folder if it does not exist:
+
+```text
+data/raw/
+```
+
+Place your authorized FinBase policy PDF documents inside this folder.
+
+The application requires the source documents to build its knowledge base.
+
+### 5. Configure Google Gemini API key
 
 Create a `.env` file in the project root:
 
@@ -190,7 +188,7 @@ Replace the placeholder with your own API key.
 
 **Security:** Never upload `.env` or expose your API key publicly.
 
-### 5. Prepare the knowledge base
+### 6. Prepare the knowledge base
 
 Run the document-processing modules in this order:
 
@@ -202,9 +200,9 @@ python -m src.embeddings
 python -m src.vector_store
 ```
 
-These steps extract, clean, chunk, embed and store the policy documents.
+These steps extract, clean, chunk, embed, and store the policy documents.
 
-### 6. Start the application
+### 7. Start the application
 
 ```bash
 streamlit run app.py
@@ -248,6 +246,7 @@ python -m evaluation.evaluate_retrieval
 - Google Gemini API access and internet connectivity are required for answer generation.
 - Evaluation results are based on a limited test dataset.
 - The assistant does not replace official financial advice or customer support verification.
+- Source PDF documents must be supplied locally and are not included in the public repository.
 
 ## Future Improvements
 
@@ -262,7 +261,7 @@ python -m evaluation.evaluate_retrieval
 
 - API credentials are stored in environment variables.
 - `.env` is excluded through `.gitignore`.
-- Generated databases and intermediate files are excluded from Git.
+- Source PDFs, generated databases, and intermediate files are excluded from Git.
 
 ## Author
 
